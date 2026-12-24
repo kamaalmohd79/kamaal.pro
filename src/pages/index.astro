@@ -1,0 +1,414 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { getCollection } from "astro:content";
+
+const allProjects = await getCollection("projects");
+const featured = allProjects
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const experience = [
+  {
+    role: "Software Documentation Engineer",
+    org: "True ValueHub Pvt Ltd",
+    place: "Houston, TX, USA · Remote",
+    period: "Dec 2025 – Present",
+    detail:
+      "Documentation, technical guides, and knowledge base content for a cost engineering & product costing platform - cost estimation, cost breakdown structures, release notes from Jira, and SOPs.",
+  },
+  {
+    role: "Technical Writer · API Documentation · Blockchain Writer",
+    org: "Freelance",
+    place: "Remote",
+    period: "Jan 2022 – Dec 2025",
+    detail:
+      "REST/Swagger/OpenAPI documentation, blockchain whitepapers and guides, SDK docs, and developer onboarding content across 15+ client engagements including Hawala, Knit, CultuzzAPI, Hasura, MoonPay, and XChainJS.",
+  },
+  {
+    role: "Frontend Software Engineer",
+    org: "Appwrk IT Solutions",
+    place: "Chandigarh, India",
+    period: "Jun 2020 – Dec 2021",
+    detail:
+      "Built and maintained frontend web applications with ReactJS, Redux, Vue, and Next.js - the engineering foundation behind writing documentation developers actually trust.",
+  },
+  {
+    role: "Software Trainee",
+    org: "Appwrk IT Solutions",
+    place: "Chandigarh, India",
+    period: "Jan 2020 – Jun 2020",
+    detail: "Core web technologies (HTML, CSS, Sass, JavaScript, Bootstrap) and collaborative dev workflows.",
+  },
+];
+const qualifications = [
+  {
+    title: "B.Tech, Computer Science & Engineering",
+    issuer: "Uttarakhand Technical University",
+    date: "2020",
+  },
+  {
+    title: "Intermediate (12th Grade), Science Stream",
+    issuer: "Central Board of Secondary Education (CBSE)",
+    date: "2016",
+  },
+  {
+    title: "High School (10th Grade), Science Stream",
+    issuer: "Central Board of Secondary Education (CBSE)",
+    date: "2014",
+  },
+  {
+    title: "English Proficiency Certificate",
+    issuer: "Duolingo English Test",
+    date: "2024",
+  },
+  {
+    title: "JavaScript Course With Certification: Unlocking the Power of JavaScript",
+    issuer: "Scalar",
+    date: "2024",
+  },
+  {
+    title: "Git Certification Course",
+    issuer: "GitKaren",
+    date: "2024",
+  },
+  {
+    title: "Technical Content Marketing",
+    issuer: "HubSpot Academy",
+    date: "2024",
+  },
+  {
+    title: "Certified Technical Writer",
+    issuer: "Technical Writer HQ",
+    date: "2023",
+  },
+  {
+    title: "OpenAPI Specification Certification",
+    issuer: "Swagger / SmartBear",
+    date: "2022",
+  },
+  {
+    title: "Markdown & Documentation Best Practices",
+    issuer: "GitHub Learning Lab",
+    date: "2021",
+  },
+];
+
+const skillGroups = [
+  {
+    label: "Documentation & Knowledge Bases",
+    items: ["GitBook", "VS-Code", "Docusaurus", "Readme", "Confluence", "Notion", "Intercom", "Prismic", "Jekyll", "WordPress", "and more"],
+  },
+  { label: "API Tooling", items: ["Swagger", "OpenAPI / YAML", "Redocly", "Postman"] },
+  { label: "Diagramming", items: ["Mermaid", "Draw.io", "Lucidchart", "Flux", "ProtoFlow"] },
+  { label: "Version Control", items: ["Git", "GitHub", "GitLab", "Bitbucket"] },
+  { label: "Languages & Formats", items: ["Markdown", "MDX", "HTML", "CSS", "JavaScript", "TypeScript", "JSON"] },
+  { label: "Annotation & Capture", items: ["Arcade", "ScreenPresso", "Skitch", "Kapwing", "Keynote"] },
+];
+
+const strengths = [
+  "User Guides & Knowledge Bases",
+  "API References & Developer Portals",
+  "How-to Guides & Tutorials",
+  "SaaS Product Video Tutorials",
+  "Product Demo Walkthroughs",
+  "Technical Articles & Blog Posts",
+  "Technical Architecture Docs",
+  "Training & Onboarding Materials",
+  "Release Notes",
+  "Database Updates & Schema Docs",
+  "Process & Workflow Docs",
+  "Feature Analysis & Validation",
+  "Cross-Functional Collaboration",
+  "Data Privacy & Security Docs",
+];
+---
+
+<Layout title="Software Documentation Engineer & Technical Writer">
+  <section class="hero container-wide">
+    <p class="eyebrow mono enter enter-1">Software Documentation Engineer · Technical Writer</p>
+    <h1 class="enter enter-2">Make complex software feel simple.</h1>
+    <p class="dek enter enter-3">
+      I'm Kamaal Mohd - a documentation engineer and technical writer turning complicated software into clear, useful experiences.
+    </p>
+    <div class="cta-row enter enter-4">
+      <a href="/work" class="button button-primary">View Case Studies</a>
+      <a href="#contact" class="button button-secondary">Get in Touch</a>
+    </div>
+    <ul class="strengths enter enter-5">
+      {strengths.map((s) => (
+        <li>{s}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="about" class="about container-wide reveal">
+    <h2>About</h2>
+    <div class="about-grid">
+      <p>
+        I'm a Software Documentation Engineer and Technical Writer with 6 years
+        specializing in technical documentation, backed by a software engineering
+        foundation. <br> <br> I've written everything from zero-to-integrated developer guides to
+        REST/GraphQL API references, and I'm just as comfortable documenting hardware as
+        I am software.
+      </p>
+      <p>
+        What sets me apart is how I work: I build real relationships with engineering,
+        product, and QA so my documentation stays technically accurate, not just
+        polished. I use tools like GitHub, GitBook, Jira, Swagger, OpenAPI, MDX, Cloude Code, Codex, and knowledge bases like, Docusaurus, Readme, Zendesk, Zoho, Confluence, Notion, and Intercom to create documentation that developers and users can actually rely on. <br> <br> I focus
+        to present content clearly, with annotated screenshots, diagrams, and code
+        snippets included. <br> <br> Across SaaS, fintech, Healthcare,Blockchain, AI/LLM, companies, and other B2B,
+        I've built a reputation for picking up new domains fast and delivering
+        documentation teams genuinely rely on.
+      </p>
+    </div>
+  </section>
+
+  <section class="work-preview container-wide">
+    <div class="section-head reveal">
+      <h2>Selected Case Studies</h2>
+      <a href="/work" class="see-all">See all 37 projects &rarr;</a>
+    </div>
+    <div class="grid reveal-group">
+      {featured.map((p) => (
+        <ProjectCard
+          slug={p.id}
+          company={p.data.company}
+          summary={p.data.summary}
+          image={p.data.image}
+          toolsUsed={p.data.toolsUsed}
+          primaryLink={p.data.liveLinks[0] ?? null}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section id="experience" class="experience container-wide">
+    <h2 class="reveal">Professional Experience</h2>
+    <ol class="timeline reveal-group">
+      {experience.map((e) => (
+        <li class="reveal">
+          <div class="tl-period mono">{e.period}</div>
+          <div class="tl-body">
+            <h3>{e.role}</h3>
+            <p class="org">{e.org} &middot; {e.place}</p>
+            <p class="detail">{e.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="experience container-wide">
+    <h2 class="reveal">Education &amp; Certifications</h2>
+    <ol class="timeline reveal-group">
+      {qualifications.map((q) => (
+        <li class="reveal">
+          <div class="tl-period mono">{q.date}</div>
+          <div class="tl-body">
+            <h3>{q.title}</h3>
+            <p class="org">{q.issuer}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="skills container-wide">
+    <h2 class="reveal">Skills &amp; Tools</h2>
+    <div class="skill-groups reveal-group">
+      {skillGroups.map((g) => (
+        <div class="skill-group reveal">
+          <h3>{g.label}</h3>
+          <ul class="tags">
+            {g.items.map((item) => (
+              <li class="tag">{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  section {
+    padding-block: var(--space-5);
+  }
+
+  h2 {
+    font-size: 1.7rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .hero {
+    padding-top: var(--space-6);
+    max-width: 760px;
+  }
+
+  .eyebrow {
+    color: var(--accent);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: var(--space-1);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+    margin-bottom: var(--space-2);
+  }
+
+  .dek {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 60ch;
+    margin-bottom: var(--space-3);
+  }
+
+  .cta-row {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-4);
+  }
+
+  .strengths {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    list-style: none;
+    color: var(--text-faint);
+    font-size: 0.85rem;
+  }
+
+  .strengths li::before {
+    content: "- ";
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+    max-width: var(--max-width-wide);
+  }
+
+  .about-grid p {
+    color: var(--text-muted);
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: var(--space-3);
+  }
+
+  .see-all {
+    font-weight: 600;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  .timeline {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    border-left: 2px solid var(--border);
+    padding-left: var(--space-3);
+  }
+
+  .timeline li {
+    position: relative;
+  }
+
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: calc(-1 * var(--space-3) - 5px);
+    top: 0.3rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .tl-period {
+    color: var(--text-faint);
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .tl-body h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .org {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .detail {
+    color: var(--text-muted);
+    max-width: 70ch;
+  }
+
+  .education {
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .skill-groups {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  .skill-group h3 {
+    font-size: 0.95rem;
+    margin-bottom: var(--space-1);
+    color: var(--text-muted);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+    .skill-groups {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .skill-groups {
+      grid-template-columns: 1fr;
+    }
+    .cta-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>

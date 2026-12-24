@@ -1,0 +1,142 @@
+---
+import { ClientRouter } from "astro:transitions";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import BackgroundFX from "../components/BackgroundFX.astro";
+import ConnectModal from "../components/ConnectModal.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Kamaal Mohd - Software Documentation Engineer & Technical Writer specializing in API docs, developer portals, and knowledge bases.",
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL("/favicon.png", Astro.site);
+const isHome = Astro.url.pathname === "/";
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Kamaal Mohd",
+  jobTitle: "Software Documentation Engineer & Technical Writer",
+  description:
+    "Software Documentation Engineer and Technical Writer with 6 years specializing in technical documentation, backed by a software engineering foundation.",
+  url: String(Astro.site),
+  email: "mailto:techwriter@kamaalpro.com",
+  sameAs: ["https://github.com/kamaalmohd79", "https://linkedin.com/in/mohdkamaal"],
+  knowsAbout: [
+    "Technical Writing",
+    "API Documentation",
+    "Developer Portals",
+    "Knowledge Base Management",
+    "OpenAPI / Swagger",
+    "Standard Operating Procedures",
+  ],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Uttarakhand Technical University",
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script is:inline>
+      (() => { const saved = localStorage.getItem("portfolio-theme"); const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches; document.documentElement.dataset.theme = saved || (prefersDark ? "dark" : "light"); })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.png" />
+    <title>{title} · Kamaal Mohd</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:title" content={`${title} · Kamaal Mohd`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:site_name" content="Kamaal Mohd" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={`${title} · Kamaal Mohd`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+    {isHome && (
+      <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    )}
+    <ClientRouter />
+  </head>
+  <body>
+    <BackgroundFX />
+    <Header />
+    <main transition:animate="fade">
+      <slot />
+    </main>
+    <Footer />
+    <ConnectModal />
+    <script>
+      function initHeaderScroll() {
+        const header = document.querySelector(".site-header");
+        if (!header) return;
+        const onScroll = () => {
+          header.classList.toggle("scrolled", window.scrollY > 8);
+        };
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+      }
+
+      function initReveal() {
+        const els = document.querySelectorAll(".reveal");
+        if (!els.length) return;
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (prefersReduced) {
+          els.forEach((el) => el.classList.add("is-visible"));
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+        );
+        els.forEach((el) => observer.observe(el));
+      }
+
+      function initThemeToggle() {
+        const button = document.querySelector(".theme-toggle");
+        if (!(button instanceof HTMLButtonElement) || button.dataset.ready) return;
+        button.dataset.ready = "true";
+        const update = () => {
+          const dark = document.documentElement.dataset.theme === "dark";
+          button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+          button.innerHTML = `<span class="theme-icon" aria-hidden="true">${dark ? "☀" : "☾"}</span>`;
+        };
+        button.addEventListener("click", () => {
+          const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          document.documentElement.dataset.theme = next;
+          localStorage.setItem("portfolio-theme", next);
+          update();
+        });
+        update();
+      }
+
+      document.addEventListener("astro:page-load", () => {
+        initHeaderScroll();
+        initReveal();
+        initThemeToggle();
+      });
+    </script>
+  </body>
+</html>

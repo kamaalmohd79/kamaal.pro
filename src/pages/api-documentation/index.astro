@@ -1,0 +1,10 @@
+---
+import ResourceHub from "../../components/ResourceHub.astro";
+const items = [
+  { category: "API case study · GraphQL", title: "Make a GraphQL platform approachable", description: "Explore developer content for schemas, queries, integrations, and the concepts developers need before writing their first operation.", href: "/work/hasura" },
+  { category: "API case study · Payments", title: "Document payment flows and API behavior", description: "A closer look at explaining API workflows, request and response behavior, and integration paths in a payments context.", href: "/work/moonpay" },
+  { category: "API case study · Communications", title: "Bring API reference and guides together", description: "Show how reference material and integration guidance can serve developers across a broad communications platform.", href: "/work/telnyx" },
+  { category: "API case study · Web data", title: "Clarify APIs across a data platform", description: "Help users move between authentication, product concepts, endpoints, and working examples in a multi product ecosystem.", href: "/work/brightdata" },
+];
+---
+<ResourceHub title="API documentation, made usable" eyebrow="API documentation · references & workflows" description="API documentation and developer portal case studies across GraphQL, payments, communications, and data platforms." intro="A good API reference answers what an endpoint does. Great API docs also help developers choose the right workflow, authenticate, test, and recover." items={items} />

@@ -1,0 +1,10 @@
+---
+import ResourceHub from "../../components/ResourceHub.astro";
+const items = [
+  { category: "Tutorial · First success", title: "Take a developer from zero to first request", description: "A task first tutorial structure: prerequisites, credentials, a minimal request, expected response, and the next useful step.", href: "/work/moonpay" },
+  { category: "How-to · Integration", title: "Show the complete integration workflow", description: "Keep instructions actionable with one clear goal, tested steps, realistic examples, and recovery guidance where people get stuck.", href: "/work/hasura" },
+  { category: "How-to · Troubleshooting", title: "Turn common errors into useful answers", description: "Shape troubleshooting around observable symptoms, likely causes, diagnostic steps, and safe ways to resolve the issue.", href: "/work/brightdata" },
+  { category: "Guide · Release workflow", title: "Write release notes people can act on", description: "Translate shipped changes into concise impact, audience, and next steps instead of a raw list of engineering tickets.", href: "/work" },
+];
+---
+<ResourceHub title="How-to guides for real tasks" eyebrow="How-to guides · learn by doing" description="Practical how-to guidance for API integration, developer onboarding, troubleshooting, and product workflows." intro="Clear steps make the difference between understanding a feature and getting the job done. These examples show task led guidance in context." items={items} />

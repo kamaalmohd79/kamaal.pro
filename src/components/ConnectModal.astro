@@ -1,0 +1,233 @@
+---
+const CONTACT_EMAIL = "techwriter@kamaalpro.com";
+---
+
+<button type="button" class="fab" id="connect-fab" aria-haspopup="dialog" aria-controls="connect-dialog">
+  <span class="fab-ring" aria-hidden="true"></span>
+  <span class="fab-emoji" aria-hidden="true">👋</span>
+  <span class="fab-label">Say Hi &amp; Connect</span>
+</button>
+
+<dialog id="connect-dialog" aria-labelledby="connect-title">
+  <form method="dialog" class="connect-form" id="connect-form" data-email={CONTACT_EMAIL}>
+    <button type="button" class="close-btn" id="connect-close" aria-label="Close">&times;</button>
+
+    <h2 id="connect-title">Say Hi 👋</h2>
+    <p class="sub">
+      Tell me a bit about what you're working on - I'll open a message to <strong>{CONTACT_EMAIL}</strong> pre-filled with your note.
+    </p>
+
+    <label class="field">
+      <span>Your name</span>
+      <input type="text" name="name" required placeholder="Jane Doe" autocomplete="name" />
+    </label>
+
+    <label class="field">
+      <span>Your email</span>
+      <input type="email" name="email" required placeholder="jane@company.com" autocomplete="email" />
+    </label>
+
+    <label class="field">
+      <span>Message</span>
+      <textarea name="message" rows="4" required placeholder="Hi Kamaal, we're looking for help with..."></textarea>
+    </label>
+
+    <div class="actions">
+      <button type="submit" class="button button-primary">Send &amp; Connect &rarr;</button>
+      <a class="direct-link" href={`mailto:${CONTACT_EMAIL}`}>or email me directly</a>
+    </div>
+
+    <p class="status" id="connect-status" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+
+<style>
+  .fab {
+    position: fixed;
+    right: var(--space-3);
+    bottom: var(--space-3);
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+
+  .fab:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+
+  .fab-emoji {
+    font-size: 1.1rem;
+    position: relative;
+  }
+
+  .fab-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    opacity: 0.5;
+    animation: pulse-ring 2.4s ease-out infinite;
+  }
+
+  @keyframes pulse-ring {
+    0% { transform: scale(0.85); opacity: 0.5; }
+    70% { transform: scale(1.15); opacity: 0; }
+    100% { transform: scale(1.15); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fab-ring { animation: none; display: none; }
+  }
+
+  @media (max-width: 560px) {
+    .fab-label { display: none; }
+    .fab { padding: 0.85rem; }
+  }
+
+  dialog {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 0;
+    background: var(--bg-elevated);
+    color: var(--text);
+    width: min(460px, calc(100vw - 2rem));
+    box-shadow: var(--shadow);
+  }
+
+  dialog::backdrop {
+    background: color-mix(in srgb, #000 55%, transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .connect-form {
+    position: relative;
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .close-btn {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .close-btn:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    padding-right: var(--space-4);
+  }
+
+  .sub {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  input, textarea {
+    font: inherit;
+    color: var(--text);
+    background: var(--bg-inset);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.55rem 0.7rem;
+    resize: vertical;
+  }
+
+  input:focus, textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-1);
+    flex-wrap: wrap;
+  }
+
+  .direct-link {
+    font-size: 0.85rem;
+    color: var(--text-faint);
+  }
+
+  .status {
+    font-size: 0.85rem;
+    color: var(--accent);
+    min-height: 1.2em;
+  }
+</style>
+
+<script>
+  function initConnectModal() {
+    const fab = document.getElementById("connect-fab");
+    const dialog = document.getElementById("connect-dialog");
+    const closeBtn = document.getElementById("connect-close");
+    const form = document.getElementById("connect-form");
+    const status = document.getElementById("connect-status");
+    if (!(fab instanceof HTMLButtonElement) || !(dialog instanceof HTMLDialogElement) || !(form instanceof HTMLFormElement)) {
+      return;
+    }
+
+    fab.addEventListener("click", () => dialog.showModal());
+    closeBtn?.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = form.dataset.email;
+      const data = new FormData(form);
+      const name = String(data.get("name") || "").trim();
+      const senderEmail = String(data.get("email") || "").trim();
+      const message = String(data.get("message") || "").trim();
+      if (!name || !senderEmail || !message) return;
+
+      const subject = `Portfolio message from ${name}`;
+      const body = `${message}\n\n- ${name} (${senderEmail})`;
+      const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      if (status) status.textContent = "Opening your email app…";
+      window.location.href = mailto;
+    });
+  }
+
+  document.addEventListener("astro:page-load", initConnectModal);
+</script>

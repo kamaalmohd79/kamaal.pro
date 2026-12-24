@@ -1,0 +1,90 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer" id="contact">
+  <div class="container-wide inner">
+    <div class="col">
+      <p class="lead">Let's talk about your documentation.</p>
+      <p class="muted">
+        Open to full-time roles and freelance engagements - API docs, developer
+        portals, knowledge bases, and SOPs.
+      </p>
+      <a class="button button-primary" href="/contact">Start a conversation <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="col links">
+      <a href="https://github.com/kamaalmohd79" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://linkedin.com/in/mohdkamaal" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="/work">All Case Studies</a>
+      <a href="/blogs">Writing &amp; guides</a>
+    </div>
+  </div>
+  <div class="container-wide legal">
+    <p>&copy; {year} Kamaal Mohd. Built with Astro.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    margin-top: var(--space-6);
+    padding-block: var(--space-5);
+    background: var(--bg-inset);
+  }
+
+  .inner {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .lead {
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  .muted {
+    color: var(--text-muted);
+    max-width: 32ch;
+  }
+
+  .links {
+    align-items: flex-end;
+  }
+
+  .links a {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .links a:hover {
+    color: var(--accent);
+  }
+
+  .legal {
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border);
+  }
+
+  .legal p {
+    color: var(--text-faint);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 640px) {
+    .inner {
+      flex-direction: column;
+    }
+    .links {
+      align-items: flex-start;
+    }
+  }
+</style>

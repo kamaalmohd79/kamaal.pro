@@ -1,0 +1,104 @@
+---
+import Layout from "../layouts/Layout.astro";
+const email = "techwriter@kamaalpro.com";
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
+---
+<Layout title="Contact" description="Get in touch with Kamaal Mohd about technical writing, API documentation, developer portals, and documentation engineering." >
+  <section class="contact container-wide">
+    <div class="contact-copy">
+      <p class="eyebrow mono">Contact · Start a conversation</p>
+      <h1>Have something complex to explain?</h1>
+      <p class="dek">Tell me what you’re building, where readers get stuck, or what your docs need to do next. I’ll get back to you as soon as I can.</p>
+      <div class="availability"><span></span> Available for select projects and opportunities</div>
+      <div class="direct"><span class="direct-label mono">Prefer email?</span><a href={`mailto:${email}`}>{email} ↗</a></div>
+      <div class="socials"><a href="https://linkedin.com/in/mohdkamaal" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/kamaalmohd79" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </div>
+    <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-configured={Boolean(accessKey)}>
+      <input type="hidden" name="access_key" value={accessKey} />
+      <input type="hidden" name="subject" value="New portfolio inquiry · Kamaal Mohd" />
+      <input type="hidden" name="from_name" value="Kamaal Mohd portfolio" />
+      <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" />
+      <div class="form-heading"><span class="form-kicker mono">01 / Your note</span><h2>Let’s make it clear.</h2></div>
+      <label>Your name<input name="name" type="text" autocomplete="name" placeholder="Jane Doe" minlength="2" maxlength="100" required /></label>
+      <label>Email address<input name="email" type="email" autocomplete="email" placeholder="name@gmail.com" aria-describedby="email-hint" minlength="6" maxlength="254" required /><small class="field-hint" id="email-hint">Enter a complete address, such as name@gmail.com.</small></label>
+      <label>Mobile number<input name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" aria-describedby="mobile-hint" minlength="8" maxlength="24" required /><small class="field-hint" id="mobile-hint">Include the country code, e.g. +91.</small></label>
+      <label>What can I help with?<select name="topic" required><option value="" disabled selected>Select a topic</option><option>API documentation</option><option>Technical guides</option><option>Developer portal</option><option>Full-time opportunity</option><option>Something else</option></select></label>
+      <label>Your message<textarea name="message" rows="5" placeholder="A little context helps me give you a useful reply…" minlength="20" maxlength="3000" required></textarea></label>
+      <button class="button button-primary" type="submit" disabled={!accessKey}>Submit <span aria-hidden="true">↗</span></button>
+      <p class="form-note" id="form-status" role="status" aria-live="polite">{accessKey ? "Your message will be sent to Kamaal by email." : "Email delivery needs a Web3Forms access key. You can email Kamaal directly for now."}</p>
+    </form>
+  </section>
+</Layout>
+<style>
+.contact{display:grid;grid-template-columns:1fr minmax(340px,.8fr);gap:clamp(3rem,9vw,8rem);padding-block:clamp(3.5rem,9vw,7rem)}.contact-copy{padding-top:1rem}.eyebrow{color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem}.contact h1{font-size:clamp(3rem,6vw,5.3rem);line-height:.97;letter-spacing:-.075em;max-width:9ch}.dek{max-width:43ch;color:var(--text-muted);font-size:1.1rem;margin-top:1.5rem}.availability{display:flex;align-items:center;gap:.65rem;color:var(--text-muted);font-size:.85rem;margin-top:2rem}.availability span{width:9px;height:9px;background:#55a56e;border-radius:50%;box-shadow:0 0 0 4px color-mix(in srgb,#55a56e 18%,transparent)}.direct{display:flex;flex-direction:column;gap:.2rem;margin-top:3rem}.direct-label{font-size:.68rem;text-transform:uppercase;color:var(--text-faint);letter-spacing:.1em}.direct a{font-size:1.05rem;font-weight:700}.socials{display:flex;gap:1.25rem;margin-top:1.5rem}.socials a{font-size:.84rem;color:var(--text-muted);font-weight:600}.contact-form{align-self:start;padding:clamp(1.25rem,3vw,2.25rem);border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-elevated);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:1.15rem}.form-heading{padding-bottom:.65rem;border-bottom:1px solid var(--border);margin-bottom:.3rem}.form-kicker{font-size:.68rem;color:var(--accent);letter-spacing:.08em}.form-heading h2{font-size:1.7rem;margin-top:.5rem}.contact-form label{display:flex;flex-direction:column;gap:.4rem;color:var(--text-muted);font-size:.78rem;font-weight:700}.contact-form input,.contact-form textarea,.contact-form select{width:100%;font:inherit;font-weight:450;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:.78rem .85rem;resize:vertical}.contact-form input::placeholder,.contact-form textarea::placeholder{color:var(--text-faint)}.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{outline:2px solid var(--accent);outline-offset:1px}.field-hint{font-size:.7rem;font-weight:450;color:var(--text-faint)}.contact-form .button{align-self:flex-start;cursor:pointer}.contact-form .button:disabled{opacity:.65;cursor:not-allowed;transform:none}.honeypot{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.form-note{min-height:1.35em;color:var(--text-faint);font-size:.75rem;line-height:1.45}@media(max-width:800px){.contact{grid-template-columns:1fr;gap:2.5rem}.contact h1{max-width:12ch}.contact-form{max-width:600px;width:100%}}
+</style>
+<script>
+  import { isValidPhoneNumber, parsePhoneNumberFromString } from "libphonenumber-js/max";
+
+  function initContactForm() {
+    const form = document.getElementById("contact-form");
+    const status = document.getElementById("form-status");
+    const submit = form?.querySelector('button[type="submit"]');
+    if (!(form instanceof HTMLFormElement) || form.dataset.ready) return;
+    form.dataset.ready = "true";
+    if (form.dataset.configured !== "true") return;
+    const name = form.elements.namedItem("name");
+    const email = form.elements.namedItem("email");
+    const mobile = form.elements.namedItem("mobile");
+    const message = form.elements.namedItem("message");
+    if (!(name instanceof HTMLInputElement) || !(email instanceof HTMLInputElement) || !(mobile instanceof HTMLInputElement) || !(message instanceof HTMLTextAreaElement)) return;
+
+    const validateFields = () => {
+      name.setCustomValidity(name.value.trim().length < 2 ? "Enter your name (at least 2 characters)." : "");
+      const emailPattern = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z]{2,})+$/;
+      email.setCustomValidity(!emailPattern.test(email.value.trim())
+        ? "Enter a valid email address, such as name@gmail.com."
+        : "");
+      const phone = mobile.value.trim();
+      const validPhoneCharacters = /^\+[\d\s().-]+$/.test(phone);
+      mobile.setCustomValidity(!validPhoneCharacters || !isValidPhoneNumber(phone)
+        ? "Enter a valid mobile number with country code, such as +91 98765 43210."
+        : "");
+      message.setCustomValidity(message.value.trim().length < 20 ? "Add a little more detail (at least 20 characters)." : "");
+    };
+    [name, email, mobile, message].forEach((field) => field.addEventListener("input", validateFields));
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      name.value = name.value.trim();
+      email.value = email.value.trim();
+      mobile.value = mobile.value.trim();
+      message.value = message.value.trim();
+      validateFields();
+      if (!form.reportValidity()) return;
+      mobile.value = parsePhoneNumberFromString(mobile.value)?.number ?? mobile.value;
+      if (!(submit instanceof HTMLButtonElement)) return;
+      const originalLabel = submit.innerHTML;
+      submit.disabled = true;
+      submit.textContent = "Sending…";
+      if (status) status.textContent = "Sending your message…";
+      try {
+        const payload = Object.fromEntries(new FormData(form).entries());
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: JSON.stringify(payload),
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+        });
+        const result = await response.json();
+        if (!response.ok || result.success === false) {
+          throw new Error(result.message || result.body?.message || "The form service could not accept your message.");
+        }
+        form.reset();
+        if (status) status.textContent = "Thanks — your message was sent to Kamaal.";
+        submit.textContent = "Submitted ✓";
+      } catch (error) {
+        if (status) status.textContent = error instanceof Error
+          ? `${error.message} Please try again or email techwriter@kamaalpro.com directly.`
+          : "We couldn’t send your message. Please try again or email techwriter@kamaalpro.com directly.";
+        submit.disabled = false;
+        submit.innerHTML = originalLabel;
+      }
+    });
+  }
+  document.addEventListener("astro:page-load", initContactForm);
+</script>

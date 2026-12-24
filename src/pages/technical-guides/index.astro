@@ -1,0 +1,10 @@
+---
+import ResourceHub from "../../components/ResourceHub.astro";
+const items = [
+  { category: "Platform guide · GraphQL", title: "Build a useful developer onboarding path", description: "Structure setup, core concepts, and first success into a guide that helps developers reach a working integration with confidence.", href: "/work/hasura" },
+  { category: "Platform guide · Data", title: "Explain a complex data platform", description: "Turn products with multiple services and workflows into a navigable documentation experience for distinct technical audiences.", href: "/work/brightdata" },
+  { category: "Architecture · Developer tools", title: "Document systems as people use them", description: "Connect architecture concepts to practical workflows, so readers can understand both the model and the next action.", href: "/work/telnyx" },
+  { category: "Knowledge base · SaaS", title: "Keep product knowledge close to the work", description: "A look at organizing product guidance, troubleshooting, and operational knowledge as a coherent support system.", href: "/work" },
+];
+---
+<ResourceHub title="Technical guides that get you there" eyebrow="Technical guides · concepts & systems" description="Technical guides and documentation examples covering developer onboarding, platform architecture, data products, and product knowledge." intro="Guides should make a complicated system feel learnable. Explore examples of how product concepts, platform details, and real workflows can come together." items={items} />

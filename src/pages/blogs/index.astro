@@ -1,0 +1,10 @@
+---
+import ResourceHub from "../../components/ResourceHub.astro";
+const items = [
+  { category: "Practice · Developer experience", title: "Documentation is part of the product", description: "Why docs belong in the product lifecycle, and how a closer loop with engineering keeps them useful after launch.", href: "/work/hasura" },
+  { category: "Field note · Information architecture", title: "Help readers find their next step", description: "A practical look at organizing complex platforms around the questions readers bring, instead of the org chart behind them.", href: "/work/brightdata" },
+  { category: "Perspective · API quality", title: "An API reference needs a path through it", description: "Reference material works best when examples, concepts, and task based guidance help developers move from discovery to a working call.", href: "/work/moonpay" },
+  { category: "Notes · Working in public", title: "Writing with engineers, not after them", description: "Small collaboration habits that make technical content more accurate, easier to review, and far less painful to maintain.", href: "/work" },
+];
+---
+<ResourceHub title="Ideas for clearer software" eyebrow="The blog · field notes & opinions" description="Writing on technical communication, API documentation, developer experience, and making complex software easier to use." intro="Observations from the work: how documentation earns trust, where developer experience gets lost, and what makes technical content feel effortless to use." items={items} />

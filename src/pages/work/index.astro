@@ -1,0 +1,119 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { getCollection } from "astro:content";
+
+const allProjects = await getCollection("projects");
+allProjects.sort((a, b) => a.data.order - b.data.order || a.data.company.localeCompare(b.data.company));
+
+const userGuides = allProjects.filter((p) => p.data.categories.includes("user-guides"));
+const apiDocs = allProjects.filter((p) => p.data.categories.includes("developer-api-docs"));
+---
+
+<Layout title="Case Studies" description="37 documentation case studies across SaaS, fintech, blockchain, and AI/LLM platforms - user guides, API references, and knowledge bases.">
+  <section class="intro container-wide">
+    <p class="eyebrow mono enter enter-1">Case Studies</p>
+    <h1 class="enter enter-2">Documentation Work Across {allProjects.length} Platforms</h1>
+    <p class="dek enter enter-3">
+      User guides, knowledge bases, API references, and developer portals - built for
+      SaaS, fintech, blockchain, and AI/LLM products.
+    </p>
+  </section>
+
+  <section class="container-wide group">
+    <h2 class="reveal">User Guides &amp; Knowledge Bases <span class="count mono">{userGuides.length}</span></h2>
+    <div class="grid reveal-group">
+      {userGuides.map((p) => (
+        <ProjectCard
+          slug={p.id}
+          company={p.data.company}
+          summary={p.data.summary}
+          image={p.data.image}
+          toolsUsed={p.data.toolsUsed}
+          primaryLink={p.data.liveLinks[0] ?? null}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="container-wide group">
+    <h2 class="reveal">API &amp; Developer Documentation <span class="count mono">{apiDocs.length}</span></h2>
+    <div class="grid reveal-group">
+      {apiDocs.map((p) => (
+        <ProjectCard
+          slug={p.id}
+          company={p.data.company}
+          summary={p.data.summary}
+          image={p.data.image}
+          toolsUsed={p.data.toolsUsed}
+          primaryLink={p.data.liveLinks[0] ?? null}
+        />
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .intro {
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-4);
+    max-width: 760px;
+  }
+
+  .eyebrow {
+    color: var(--accent);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: var(--space-1);
+  }
+
+  h1 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    margin-bottom: var(--space-2);
+  }
+
+  .dek {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+  }
+
+  .group {
+    padding-block: var(--space-4);
+  }
+
+  .group h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 1.4rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .count {
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    background: var(--bg-inset);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.1rem 0.5rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

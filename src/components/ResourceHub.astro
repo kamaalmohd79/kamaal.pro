@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+interface Item { category: string; title: string; description: string; href: string; label?: string }
+interface Props { title: string; eyebrow: string; description: string; intro: string; items: Item[] }
+const { title, eyebrow, description, intro, items } = Astro.props;
+---
+<Layout title={title} description={description}>
+  <section class="hub container-wide">
+    <p class="eyebrow mono">{eyebrow}</p>
+    <div class="hub-heading"><h1>{title}</h1><span class="hub-index" aria-hidden="true">✳</span></div>
+    <p class="dek">{intro}</p>
+    <div class="hub-meta"><span class="status-dot"></span> Notes from the workbench <span class="divider">/</span> {items.length} selected resources</div>
+    <div class="resource-grid">
+      {items.map((item, i) => (
+        <a class="resource-card" href={item.href}>
+          <div class="card-top"><span class="card-index mono">0{i + 1}</span><span class="card-category">{item.category}</span></div>
+          <h2>{item.title}</h2><p>{item.description}</p>
+          <span class="card-link">{item.label || "Explore the case study"} <span aria-hidden="true">↗</span></span>
+        </a>
+      ))}
+    </div>
+    <aside class="hub-note"><span class="note-mark">↳</span><p>Looking for something specific? <a href="/contact">Tell me what you’re building</a> and I’ll point you to the right example.</p></aside>
+  </section>
+</Layout>
+<style>
+.hub{padding-block:clamp(3rem,8vw,6rem) 2rem}.eyebrow{color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.25rem}.hub-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem}.hub h1{font-size:clamp(2.8rem,7vw,5.5rem);max-width:14ch;line-height:.98;letter-spacing:-.075em}.hub-index{font-size:clamp(3rem,8vw,6rem);color:var(--accent);opacity:.7;transform:rotate(-12deg)}.dek{max-width:62ch;color:var(--text-muted);font-size:clamp(1.05rem,2vw,1.25rem);margin-top:1.5rem}.hub-meta{display:flex;align-items:center;gap:.6rem;color:var(--text-faint);font: .75rem var(--font-mono);text-transform:uppercase;letter-spacing:.04em;margin:2.5rem 0 1rem}.status-dot{height:8px;width:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}.divider{color:var(--border)}.resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.resource-card{min-height:260px;padding:clamp(1.25rem,3vw,2rem);border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-elevated);color:var(--text);display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}.resource-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--shadow);text-decoration:none}.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2.25rem}.card-index{color:var(--accent);font-size:.78rem}.card-category{color:var(--text-faint);font-size:.68rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}.resource-card h2{font-size:clamp(1.3rem,2.4vw,1.75rem);margin-bottom:.8rem}.resource-card p{font-size:.95rem;color:var(--text-muted);max-width:48ch}.card-link{margin-top:auto;padding-top:1.5rem;color:var(--accent);font-size:.83rem;font-weight:700}.card-link span{padding-left:.35rem}.hub-note{display:flex;align-items:flex-start;gap:1rem;padding:2rem 0;color:var(--text-muted);font-size:.95rem}.note-mark{color:var(--accent);font-size:1.4rem}@media(max-width:650px){.resource-grid{grid-template-columns:1fr}.resource-card{min-height:235px}.hub-index{font-size:3rem}}
+</style>

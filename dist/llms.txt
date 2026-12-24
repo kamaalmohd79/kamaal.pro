@@ -1,0 +1,30 @@
+# Kamaal Mohd
+
+> Software Documentation Engineer & Technical Writer with 6 years of experience specializing in technical documentation, backed by a software engineering foundation.
+
+Transforming complicated software flows and implementations into content that technical and non-technical readers actually understand and trust, across fintech, SaaS, Blockchain, AI/LLM, hospitality-tech and other B2B companies.
+
+## Current role
+
+- Software Documentation Engineer, True ValueHub Pvt Ltd (Houston, TX, USA · Remote) — Dec 2025–Present. Documentation, technical guides, and knowledge base content for a cost engineering & product costing platform.
+
+## Background
+
+- Technical Writer · API Documentation · Blockchain Writer, Freelance (Remote) — Jan 2022–Dec 2025. REST/Swagger/OpenAPI documentation, blockchain whitepapers and guides, SDK docs, and developer onboarding content across 15+ client engagements including Hawala, Knit, CultuzzAPI, Hasura, MoonPay, and XChainJS.
+- Frontend Software Engineer, Appwrk IT Solutions (Chandigarh, India) — Jun 2020–Dec 2021. ReactJS, Redux, Vue, and Next.js — the engineering foundation behind writing documentation developers actually trust.
+- B.Tech, Computer Science & Engineering, Uttarakhand Technical University, Dehradun (2016–2020).
+
+## Skills
+
+Documentation & knowledge bases (GitBook, Docusaurus, Readme, Confluence, Notion, Intercom, Prismic, Jekyll, WordPress), API tooling (Swagger, OpenAPI/YAML, Redocly, Postman), diagramming (Mermaid, Draw.io, Lucidchart), version control (Git, GitHub, GitLab, Bitbucket), Markdown/MDX/HTML/CSS/JavaScript/TypeScript.
+
+## Pages
+
+- [Home](https://kamaalpro.com/): Overview, experience timeline, and skills.
+- [Case Studies](https://kamaalpro.com/work): 37+ documentation case studies covering API docs, developer portals, and knowledge bases for companies including Hasura, Telnyx, GameFuse, Human API, and TAAX Pro.
+
+## Contact
+
+- Email: official@kamaalpro.com
+- GitHub: https://github.com/kamaalmohd79
+- LinkedIn: https://linkedin.com/in/mohdkamaal
