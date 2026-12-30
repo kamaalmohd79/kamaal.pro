@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-const email = "techwriter@kamaalpro.com";
+const email = "contact@kamaal.pro";
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
 ---
 <Layout title="Contact" description="Get in touch with Kamaal Mohd about technical writing, API documentation, developer portals, and documentation engineering." >
@@ -93,8 +93,8 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
         submit.textContent = "Submitted ✓";
       } catch (error) {
         if (status) status.textContent = error instanceof Error
-          ? `${error.message} Please try again or email techwriter@kamaalpro.com directly.`
-          : "We couldn’t send your message. Please try again or email techwriter@kamaalpro.com directly.";
+          ? `${error.message} Please try again or email contact@kamaal.pro directly.`
+          : "We couldn’t send your message. Please try again or email contact@kamaal.pro directly.";
         submit.disabled = false;
         submit.innerHTML = originalLabel;
       }

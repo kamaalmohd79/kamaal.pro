@@ -1,5 +1,6 @@
 ---
-const CONTACT_EMAIL = "techwriter@kamaalpro.com";
+const CONTACT_EMAIL = "contact@kamaal.pro";
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
 ---
 
 <button type="button" class="fab" id="connect-fab" aria-haspopup="dialog" aria-controls="connect-dialog">
@@ -9,12 +10,16 @@ const CONTACT_EMAIL = "techwriter@kamaalpro.com";
 </button>
 
 <dialog id="connect-dialog" aria-labelledby="connect-title">
-  <form method="dialog" class="connect-form" id="connect-form" data-email={CONTACT_EMAIL}>
+  <form class="connect-form" id="connect-form" action="https://api.web3forms.com/submit" method="POST" data-configured={Boolean(accessKey)}>
+    <input type="hidden" name="access_key" value={accessKey} />
+    <input type="hidden" name="subject" value="New portfolio inquiry · Kamaal Mohd" />
+    <input type="hidden" name="from_name" value="Kamaal Mohd portfolio" />
+    <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" />
     <button type="button" class="close-btn" id="connect-close" aria-label="Close">&times;</button>
 
     <h2 id="connect-title">Say Hi 👋</h2>
     <p class="sub">
-      Tell me a bit about what you're working on - I'll open a message to <strong>{CONTACT_EMAIL}</strong> pre-filled with your note.
+      Tell me a bit about what you're working on. Your message will be sent to <strong>{CONTACT_EMAIL}</strong>.
     </p>
 
     <label class="field">
@@ -33,11 +38,11 @@ const CONTACT_EMAIL = "techwriter@kamaalpro.com";
     </label>
 
     <div class="actions">
-      <button type="submit" class="button button-primary">Send &amp; Connect &rarr;</button>
+      <button type="submit" class="button button-primary" disabled={!accessKey}>Send &amp; Connect &rarr;</button>
       <a class="direct-link" href={`mailto:${CONTACT_EMAIL}`}>or email me directly</a>
     </div>
 
-    <p class="status" id="connect-status" role="status" aria-live="polite"></p>
+    <p class="status" id="connect-status" role="status" aria-live="polite">{accessKey ? "Your message will be sent to Kamaal by email." : "Email delivery needs a Web3Forms access key. You can email Kamaal directly for now."}</p>
   </form>
 </dialog>
 
@@ -119,6 +124,8 @@ const CONTACT_EMAIL = "techwriter@kamaalpro.com";
     flex-direction: column;
     gap: var(--space-2);
   }
+
+  .honeypot { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 
   .close-btn {
     position: absolute;
@@ -211,21 +218,33 @@ const CONTACT_EMAIL = "techwriter@kamaalpro.com";
       if (e.target === dialog) dialog.close();
     });
 
-    form.addEventListener("submit", (e) => {
+    if (form.dataset.configured !== "true") return;
+    const submit = form.querySelector('button[type="submit"]');
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = form.dataset.email;
-      const data = new FormData(form);
-      const name = String(data.get("name") || "").trim();
-      const senderEmail = String(data.get("email") || "").trim();
-      const message = String(data.get("message") || "").trim();
-      if (!name || !senderEmail || !message) return;
-
-      const subject = `Portfolio message from ${name}`;
-      const body = `${message}\n\n- ${name} (${senderEmail})`;
-      const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-      if (status) status.textContent = "Opening your email app…";
-      window.location.href = mailto;
+      if (!(submit instanceof HTMLButtonElement)) return;
+      const originalLabel = submit.innerHTML;
+      submit.disabled = true;
+      submit.textContent = "Sending…";
+      if (status) status.textContent = "Sending your message…";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+        });
+        const result = await response.json();
+        if (!response.ok || result.success === false) throw new Error(result.message || "The form service could not accept your message.");
+        form.reset();
+        if (status) status.textContent = "Thanks — your message was sent to Kamaal.";
+        submit.textContent = "Sent ✓";
+      } catch (error) {
+        if (status) status.textContent = error instanceof Error
+          ? `${error.message} Please try again or email ${CONTACT_EMAIL} directly.`
+          : `We couldn’t send your message. Please try again or email ${CONTACT_EMAIL} directly.`;
+        submit.disabled = false;
+        submit.innerHTML = originalLabel;
+      }
     });
   }
 
